@@ -502,6 +502,116 @@ export const CAFE_EVENTS: CafeEvent[] = [
       pl: "Sznycel do wyboru z sosem pieprzowym lub śmietanowym, do tego krokiety ziemniaczane i sałatka. Na przystawkę domowy rosół.",
       en: "Schnitzel with your choice of pepper or cream sauce, potato croquettes and a side salad. Served after our homemade chicken soup."
     }
+  },
+
+  // -------------------------------------------------------------- November 2026
+  // Z ulotki „Unser November Menü — jeden Sonntag" (Café Martens & More).
+  // Zdjęcia: talerze wycięte z tej ulotki.
+  //
+  // UWAGA do dat: ulotka podpisuje wszystkie pięć pozycji jako „Sonntag", ale
+  // wydrukowane 07.11 i 21.11 wypadają w 2026 w SOBOTĘ. Nagłówek mówi „jeden
+  // Sonntag", a październik też szedł co niedzielę, więc traktujemy 07 i 21 jako
+  // literówki i wpisujemy kolejne niedziele: 1, 8, 15, 22, 29. Dania i ceny
+  // zostają w kolejności z ulotki.
+  {
+    id: "wm-2026-11-01",
+    date: "2026-11-01",
+    kind: "weekend-menu",
+    priceEur: 18.9,
+    imgUrl: "/obiady/2026-11-01.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_LUNCH,
+    starter: SUNDAY_SOUP,
+    title: {
+      de: "Schweinenacken in leckerer Sauce",
+      pl: "Karkówka w pysznym sosie",
+      en: "Pork neck in a rich sauce"
+    },
+    description: {
+      de: "Schweinenacken in leckerer Sauce, dazu wahlweise Klöße oder Kartoffeln und Salat oder Krautsalat. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
+      pl: "Karkówka w pysznym sosie, do wyboru kluski lub ziemniaki oraz sałatka lub surówka z kapusty. Na przystawkę domowy rosół.",
+      en: "Pork neck in a rich sauce, with your choice of dumplings or potatoes and a salad or coleslaw. Served after our homemade chicken soup."
+    }
+  },
+  {
+    id: "wm-2026-11-08",
+    date: "2026-11-08",
+    kind: "weekend-menu",
+    priceEur: 17.9,
+    imgUrl: "/obiady/2026-11-08.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_LUNCH,
+    starter: SUNDAY_SOUP,
+    title: {
+      de: "Schnitzel mit Rahm- oder Pfefferrahmsoße",
+      pl: "Sznycel w sosie śmietanowym lub pieprzowo-śmietanowym",
+      en: "Schnitzel with cream or pepper-cream sauce"
+    },
+    description: {
+      de: "Schnitzel mit Rahmsoße oder Pfefferrahmsoße, dazu Pommes oder Kartoffeln und Salat. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
+      pl: "Sznycel w sosie śmietanowym lub pieprzowo-śmietanowym, do tego frytki lub ziemniaki i sałatka. Na przystawkę domowy rosół.",
+      en: "Schnitzel with cream sauce or pepper-cream sauce, with fries or potatoes and a salad. Served after our homemade chicken soup."
+    }
+  },
+  {
+    id: "wm-2026-11-15",
+    date: "2026-11-15",
+    kind: "weekend-menu",
+    priceEur: 19.0,
+    imgUrl: "/obiady/2026-11-15.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_LUNCH,
+    starter: SUNDAY_SOUP,
+    title: {
+      de: "Gemüseschnitzel überbacken oder Pariser Schnitzel",
+      pl: "Sznycel warzywny zapiekany albo Sznycel paryski",
+      en: "Baked vegetable schnitzel or Pariser Schnitzel"
+    },
+    description: {
+      de: "Zur Wahl: Gemüseschnitzel mit frischem Gemüse und Käse überbacken, dazu Kartoffelbällchen und Salat — oder Pariser Schnitzel mit Zwiebelspeck und Champignons überbacken, dazu Kartoffelbällchen und Salat. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
+      pl: "Do wyboru: sznycel warzywny zapiekany ze świeżymi warzywami i serem, do tego kuleczki ziemniaczane i sałatka — albo sznycel paryski zapiekany z boczkiem, cebulą i pieczarkami, do tego kuleczki ziemniaczane i sałatka. Na przystawkę domowy rosół.",
+      en: "Your choice: vegetable schnitzel baked with fresh vegetables and cheese, with potato balls and salad — or Pariser Schnitzel baked with onion bacon and mushrooms, with potato balls and salad. Served after our homemade chicken soup."
+    }
+  },
+  {
+    id: "wm-2026-11-22",
+    date: "2026-11-22",
+    kind: "weekend-menu",
+    priceEur: 22.9,
+    imgUrl: "/obiady/2026-11-22.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_LUNCH,
+    starter: SUNDAY_SOUP,
+    title: {
+      de: "Roulade in Sauce mit Klößen und Rotkohl",
+      pl: "Rolada w sosie z kluskami i czerwoną kapustą",
+      en: "Roulade in sauce with dumplings and red cabbage"
+    },
+    description: {
+      de: "Roulade in Sauce, dazu Klöße, Rotkohl und Rote Bete. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
+      pl: "Rolada w sosie, do tego kluski, czerwona kapusta i buraczki. Na przystawkę domowy rosół.",
+      en: "Roulade in sauce, with dumplings, red cabbage and beetroot. Served after our homemade chicken soup."
+    }
+  },
+  {
+    id: "wm-2026-11-29",
+    date: "2026-11-29",
+    kind: "weekend-menu",
+    priceEur: 21.5,
+    imgUrl: "/obiady/2026-11-29.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_LUNCH,
+    starter: SUNDAY_SOUP,
+    title: {
+      de: "Schweinebraten in Sauce mit Kartoffeln",
+      pl: "Pieczeń wieprzowa w sosie z ziemniakami",
+      en: "Roast pork in sauce with potatoes"
+    },
+    description: {
+      de: "Schweinebraten in Sauce, dazu Kartoffeln und Rote Bete. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
+      pl: "Pieczeń wieprzowa w sosie, do tego ziemniaki i buraczki. Na przystawkę domowy rosół.",
+      en: "Roast pork in sauce, with potatoes and beetroot. Served after our homemade chicken soup."
+    }
   }
 ];
 

@@ -841,7 +841,12 @@ function saveStore() {
       savedAt: new Date().toISOString(),
       menu: LOCALIZED_MENU_ITEMS,
       posts: CURRENT_POSTS_CACHE_MAPPING,
-      events: CALENDAR_EVENTS
+      events: CALENDAR_EVENTS,
+      // Which built-in events existed when this store was written. On the next
+      // boot anything in the code that is NOT listed here is new (a freshly
+      // published month) and gets added; anything listed here but missing from
+      // `events` was deleted on purpose and stays deleted.
+      seedIds: CAFE_EVENTS.map(ev => ev.id)
     };
     fs.writeFileSync(STORE_PATH, JSON.stringify(payload, null, 2), "utf-8");
   } catch (err: any) {
@@ -864,6 +869,21 @@ function loadStore() {
     }
     if (Array.isArray(raw?.events)) {
       CALENDAR_EVENTS = raw.events;
+
+      // Months published in the code after this store was written would
+      // otherwise stay invisible, because the store wins. Add only the ones the
+      // store has never seen, so the owner's own edits and deletions survive.
+      const knownSeedIds: string[] = Array.isArray(raw.seedIds) ? raw.seedIds : [];
+      const presentIds = new Set(CALENDAR_EVENTS.map(ev => ev.id));
+      const added = CAFE_EVENTS.filter(
+        ev => !presentIds.has(ev.id) && !knownSeedIds.includes(ev.id)
+      );
+
+      if (added.length > 0) {
+        CALENDAR_EVENTS = [...CALENDAR_EVENTS, ...added.map(ev => ({ ...ev }))];
+        console.log(`[Store] Added ${added.length} newly published event(s) from the code: ${added.map(e => e.id).join(", ")}`);
+        saveStore();
+      }
     }
     console.log(`[Store] Restored saved content from ${STORE_PATH} (saved ${raw?.savedAt || "unknown"}).`);
   } catch (err: any) {

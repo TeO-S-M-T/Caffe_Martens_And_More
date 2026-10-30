@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, MapPin, ExternalLink, Clock, Sparkles, Soup } from "lucide-react";
 import { useTranslation } from "../i18n";
@@ -33,12 +33,40 @@ export default function EventCalendar({ refreshTrigger = 0 }: EventCalendarProps
     return () => { cancelled = true; };
   }, [refreshTrigger]);
 
-  // Calendar starts on the real current month.
+  // Calendar starts on the real current month, then jumps to the month holding
+  // the next upcoming dish (see below).
   const [currentDate, setCurrentDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth(); // 0-indexed
 
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
+
+  /**
+   * Auto-jump to whichever month holds the next dish that is still ahead of us.
+   *
+   * Without this, visiting on the 30th of a month opens an empty tail: the last
+   * lunch has passed and next month's menu sits one click away, unseen. We only
+   * do it once, and never after the visitor has used the arrows themselves.
+   */
+  const hasAutoJumped = useRef(false);
+  const userNavigated = useRef(false);
+
+  useEffect(() => {
+    if (hasAutoJumped.current || userNavigated.current || events.length === 0) return;
+
+    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const upcoming = [...events]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .find(ev => eventDate(ev) >= startOfToday);
+
+    hasAutoJumped.current = true;
+    if (!upcoming) return; // nothing ahead — stay on the current month
+
+    const target = eventDate(upcoming);
+    if (target.getFullYear() !== today.getFullYear() || target.getMonth() !== today.getMonth()) {
+      setCurrentDate(new Date(target.getFullYear(), target.getMonth(), 1));
+    }
+  }, [events]);
 
   const isViewingCurrentMonth = year === today.getFullYear() && month === today.getMonth();
 
@@ -135,16 +163,19 @@ export default function EventCalendar({ refreshTrigger = 0 }: EventCalendarProps
 
   // Month navigation
   const prevMonth = () => {
+    userNavigated.current = true;
     setCurrentDate(new Date(year, month - 1, 1));
     setSelectedDay(null);
   };
 
   const nextMonth = () => {
+    userNavigated.current = true;
     setCurrentDate(new Date(year, month + 1, 1));
     setSelectedDay(null);
   };
 
   const resetToToday = () => {
+    userNavigated.current = true;
     setCurrentDate(new Date(today.getFullYear(), today.getMonth(), 1));
     setSelectedDay(null);
   };
@@ -159,6 +190,7 @@ export default function EventCalendar({ refreshTrigger = 0 }: EventCalendarProps
   }, [year, month]);
 
   const selectEventFromList = (event: CafeEvent) => {
+    userNavigated.current = true;
     const d = eventDate(event);
     setCurrentDate(new Date(d.getFullYear(), d.getMonth(), 1));
     setSelectedDay(d.getDate());
