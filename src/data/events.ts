@@ -42,11 +42,14 @@ export interface CafeEvent {
 
 const FB_URL = "https://www.facebook.com/profile.php?id=61584459111985";
 
+// Zdjecia lezace w public/ zamiast linkow do Unsplasha: tamte ID wygasly
+// i sierpniowe oraz wrzesniowe wydarzenia zostaly bez obrazka.
+// soup nadal wskazuje na Unsplash, bo nie mamy wlasnego zdjecia zupy.
 const IMG = {
-  meat: "https://images.unsplash.com/photo-1626700051175-6518c4793f0f?q=80&w=600&auto=format&fit=crop",
+  meat: "/karta/schweineschnitzel.jpg",
   soup: "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=600&auto=format&fit=crop",
-  pasta: "https://images.unsplash.com/photo-1571115177098-24ec42095185?q=80&w=600&auto=format&fit=crop",
-  poultry: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=600&auto=format&fit=crop"
+  pasta: "/karta/spaghetti-bolognese.jpg",
+  poultry: "/karta/haehnchenbrust.jpg"
 };
 
 const CAT_LUNCH: Record<EventLang, string> = {

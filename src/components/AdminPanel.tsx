@@ -634,6 +634,25 @@ export default function AdminPanel({ onClose, onRefreshData }: AdminPanelProps) 
     }
   };
 
+  const handleResetMenu = async () => {
+    if (!window.confirm(
+      language === "pl"
+        ? "Przywrócić kartę w wersji opublikowanej w kodzie? Twoje zmiany w karcie zostaną nadpisane."
+        : "Restore the menu as published in the code? Your menu changes will be overwritten."
+    )) return;
+    try {
+      const res = await adminFetch("/api/admin/menu/reset", { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        showNotification("success", language === "pl" ? "Przywrócono opublikowaną kartę." : "Veröffentlichte Speisekarte wiederhergestellt.");
+        fetchMenuRaw();
+        onRefreshData();
+      }
+    } catch {
+      showNotification("error", "Error resetting menu");
+    }
+  };
+
   const handleResetCalendar = async () => {
     if (!window.confirm(
       language === "pl"
@@ -838,6 +857,15 @@ export default function AdminPanel({ onClose, onRefreshData }: AdminPanelProps) 
 
               <div className="flex items-center gap-2">
                 {activeTab === "menu" && (
+                  <>
+                    <button
+                      onClick={handleResetMenu}
+                      className="px-3 py-1.5 border border-stone-250 dark:border-stone-800 text-stone-500 hover:text-stone-700 text-[11px] font-mono tracking-wide uppercase rounded-full flex items-center gap-1 cursor-pointer"
+                      title={language === "pl" ? "Przywróć kartę opublikowaną w kodzie" : "Restore the menu as published in the code"}
+                    >
+                      <RefreshCw size={11} />
+                      <span>Reset</span>
+                    </button>
                   <button
                     onClick={handleOpenAddMenu}
                     className="px-3.5 py-1.5 bg-natural-primary hover:bg-natural-primary-hover text-white text-[11px] font-bold font-mono tracking-wide uppercase rounded-full flex items-center gap-1 shadow-sm cursor-pointer"
@@ -845,6 +873,7 @@ export default function AdminPanel({ onClose, onRefreshData }: AdminPanelProps) 
                     <Plus size={12} />
                     <span>{language === "pl" ? "Dodaj Danie" : "Gericht Hinzufügen"}</span>
                   </button>
+                  </>
                 )}
                 {activeTab === "events" && (
                   <button

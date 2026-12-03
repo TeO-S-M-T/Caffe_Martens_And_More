@@ -57,7 +57,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     category: MenuCategory.SNIADANIA,
     priceEur: 10.50,
     pricePln: 45.15,
-    imageUrl: "https://images.unsplash.com/photo-1496042300028-e7416057a90b?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/karta/fruehstueck-plus.jpg",
     name: {
       de: "Frühstück PLUS",
       pl: "Śniadanie PLUS",
@@ -101,7 +101,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     category: MenuCategory.SNIADANIA,
     priceEur: 18.90,
     pricePln: 81.30,
-    imageUrl: "https://images.unsplash.com/photo-1590412200988-a436bb705300?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/karta/fruehstuecksbuffet-wochenende.jpg",
     name: {
       de: "Frühstücksbuffet (Samstag, Sonntag & Feiertage)",
       pl: "Bufet Śniadaniowy (sobota, niedziela i święta)",
@@ -191,7 +191,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     category: MenuCategory.OBIADY,
     priceEur: 16.90,
     pricePln: 72.70,
-    imageUrl: "https://images.unsplash.com/photo-1626700051175-6518c4793f0f?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/karta/schweineschnitzel.jpg",
     name: {
       de: "Schweineschnitzel mit Erbsen & Möhren",
       pl: "Kotlet schabowy z groszkiem i marchewką",
@@ -213,7 +213,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     category: MenuCategory.OBIADY,
     priceEur: 12.90,
     pricePln: 55.50,
-    imageUrl: "https://images.unsplash.com/photo-1571115177098-24ec42095185?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/karta/spaghetti-bolognese.jpg",
     name: {
       de: "Spaghetti Bolognese",
       pl: "Spaghetti Bolognese",
@@ -235,7 +235,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     category: MenuCategory.OBIADY,
     priceEur: 16.90,
     pricePln: 72.70,
-    imageUrl: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/karta/haehnchenbrust.jpg",
     name: {
       de: "Hähnchenbrust mit Kroketten",
       pl: "Pierś z kurczaka z krokietami",
@@ -526,7 +526,7 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     priceEur: 4.80,
     pricePln: 21.00,
     // Zdjęcie lawendowego latte nie pasuje do klasycznego — do czasu własnego zdjęcia zaślepka (SafeImage).
-    imageUrl: "",
+    imageUrl: "/karta/latte-macchiato.jpg",
     name: {
       de: "Latte Macchiato",
       pl: "Latte Macchiato",
@@ -1108,6 +1108,19 @@ app.put("/api/admin/menu/:id", requireAdmin, (req, res) => {
   } else {
     res.status(404).json({ success: false, message: "Item not found" });
   }
+});
+
+/**
+ * Restores the menu exactly as the code publishes it.
+ *
+ * A saved store wins over the code for items it already knows, which is right
+ * for the owner's own edits but also pinned old names and dead image links on
+ * any server that had written a store. This puts the published version back.
+ */
+app.post("/api/admin/menu/reset", requireAdmin, (req, res) => {
+  LOCALIZED_MENU_ITEMS = SEED_MENU_ITEMS.map(item => ({ ...item }));
+  saveStore();
+  res.json({ success: true, data: LOCALIZED_MENU_ITEMS });
 });
 
 app.delete("/api/admin/menu/:id", requireAdmin, (req, res) => {
