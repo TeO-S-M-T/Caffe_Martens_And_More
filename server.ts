@@ -543,6 +543,28 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
       en: ["Classic"]
     }
   },
+  {
+    id: "ka_5",
+    category: MenuCategory.KAWY,
+    priceEur: 6.90,
+    pricePln: 29.70,
+    imageUrl: "/lebkuchen-latte.jpg",
+    name: {
+      de: "Lebkuchen Latte",
+      pl: "Latte piernikowe",
+      en: "Gingerbread Latte"
+    },
+    description: {
+      de: "Cremiger Latte mit winterlichem Lebkuchengeschmack, Sahne und leckerem Lebkuchen. Perfekt für eine gemütliche Auszeit in der Adventszeit.",
+      pl: "Kremowe latte o zimowym, piernikowym smaku, z bitą śmietaną i pysznym piernikiem. Idealne na przytulną chwilę w adwencie.",
+      en: "A creamy latte with a wintry gingerbread flavour, cream and a delicious gingerbread biscuit. Perfect for a cosy break in the Advent season."
+    },
+    tags: {
+      de: ["Neu", "Saisonal"],
+      pl: ["Nowość", "Sezonowe"],
+      en: ["New", "Seasonal"]
+    }
+  },
 
   // Napoje
   {
@@ -817,6 +839,9 @@ let LAST_SYNC_TIME_MAPPING: Record<string, string> = {
 // ----------------------------------------------------------------------
 // Calendar events store (seeded from src/data/events.ts)
 // ----------------------------------------------------------------------
+/** The menu exactly as the code ships it, kept before any store overwrites it. */
+const SEED_MENU_ITEMS: LocalizedMenuItem[] = LOCALIZED_MENU_ITEMS.map(item => ({ ...item }));
+
 let CALENDAR_EVENTS: CafeEvent[] = CAFE_EVENTS.map(ev => ({ ...ev }));
 
 // ----------------------------------------------------------------------
@@ -846,7 +871,8 @@ function saveStore() {
       // boot anything in the code that is NOT listed here is new (a freshly
       // published month) and gets added; anything listed here but missing from
       // `events` was deleted on purpose and stays deleted.
-      seedIds: CAFE_EVENTS.map(ev => ev.id)
+      seedIds: CAFE_EVENTS.map(ev => ev.id),
+      menuSeedIds: SEED_MENU_ITEMS.map(item => item.id)
     };
     fs.writeFileSync(STORE_PATH, JSON.stringify(payload, null, 2), "utf-8");
   } catch (err: any) {
@@ -861,8 +887,24 @@ function loadStore() {
       return;
     }
     const raw = JSON.parse(fs.readFileSync(STORE_PATH, "utf-8"));
+    let menuGrew = false;
     if (Array.isArray(raw?.menu) && raw.menu.length > 0) {
       LOCALIZED_MENU_ITEMS = raw.menu;
+
+      // Same trap as the events below: a saved menu hid every dish and drink
+      // published in the code afterwards. Add only the ones this store has
+      // never seen, so the owner's own edits and deletions survive.
+      const knownMenuIds: string[] = Array.isArray(raw.menuSeedIds) ? raw.menuSeedIds : [];
+      const presentMenuIds = new Set(LOCALIZED_MENU_ITEMS.map(item => item.id));
+      const addedMenu = SEED_MENU_ITEMS.filter(
+        item => !presentMenuIds.has(item.id) && !knownMenuIds.includes(item.id)
+      );
+
+      if (addedMenu.length > 0) {
+        LOCALIZED_MENU_ITEMS = [...LOCALIZED_MENU_ITEMS, ...addedMenu.map(item => ({ ...item }))];
+        console.log(`[Store] Added ${addedMenu.length} newly published menu item(s) from the code: ${addedMenu.map(i => i.id).join(", ")}`);
+        menuGrew = true;
+      }
     }
     if (raw?.posts && typeof raw.posts === "object") {
       CURRENT_POSTS_CACHE_MAPPING = { ...CURRENT_POSTS_CACHE_MAPPING, ...raw.posts };
@@ -885,6 +927,7 @@ function loadStore() {
         saveStore();
       }
     }
+    if (menuGrew) saveStore();
     console.log(`[Store] Restored saved content from ${STORE_PATH} (saved ${raw?.savedAt || "unknown"}).`);
   } catch (err: any) {
     console.error("[Store] Could not read saved store, falling back to built-in content:", err?.message || err);

@@ -55,6 +55,13 @@ const CAT_LUNCH: Record<EventLang, string> = {
   en: "Weekend Menu"
 };
 
+/** Badge for the Advent and Christmas breakfasts — not a weekend lunch. */
+const CAT_FESTIVE: Record<EventLang, string> = {
+  de: "Festliches Frühstück",
+  pl: "Śniadanie świąteczne",
+  en: "Festive Breakfast"
+};
+
 /** The chicken soup (rosół) served with every Sunday main course. */
 const SUNDAY_SOUP: Record<EventLang, string> = {
   de: "Hausgemachte Hühnersuppe (Rosół)",
@@ -611,6 +618,67 @@ export const CAFE_EVENTS: CafeEvent[] = [
       de: "Schweinebraten in Sauce, dazu Kartoffeln und Rote Bete. Vorweg servieren wir unsere hausgemachte Hühnersuppe.",
       pl: "Pieczeń wieprzowa w sosie, do tego ziemniaki i buraczki. Na przystawkę domowy rosół.",
       en: "Roast pork in sauce, with potatoes and beetroot. Served after our homemade chicken soup."
+    }
+  },
+
+  // -------------------------------------------------------------- Dezember 2026
+  // Z dwoch ulotek swiatecznych (Café Martens & More). Zdjecia wyciete z ulotek.
+  // To nie sa obiady weekendowe, tylko sniadania, stad inna etykieta i katalog.
+  {
+    id: "ev-2026-12-06-nikolaus",
+    date: "2026-12-06",
+    kind: "special",
+    priceEur: 22.9,
+    imgUrl: "/wydarzenia/2026-12-06.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_FESTIVE,
+    title: {
+      de: "Nikolaus-Frühstück zum 2. Advent",
+      pl: "Śniadanie mikołajkowe na 2. Adwent",
+      en: "St Nicholas Breakfast for the 2nd Advent"
+    },
+    description: {
+      de: "Festliches Nikolaus-Frühstück zum 2. Advent — mit einer kleinen Nikolaus-Überraschung! 22,90 € pro Person. Bitte rechtzeitig reservieren: 02823 4191522.",
+      pl: "Świąteczne śniadanie mikołajkowe na 2. Adwent — z małą niespodzianką od Mikołaja! 22,90 € od osoby. Prosimy o wcześniejszą rezerwację: 02823 4191522.",
+      en: "A festive St Nicholas breakfast for the second Advent — with a small St Nicholas surprise! €22.90 per person. Please reserve in good time: 02823 4191522."
+    }
+  },
+  {
+    id: "ev-2026-12-25-weihnachtsbuffet",
+    date: "2026-12-25",
+    kind: "special",
+    priceEur: 32.0,
+    imgUrl: "/wydarzenia/2026-12-25.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_FESTIVE,
+    title: {
+      de: "Weihnachts-Frühstücks-Buffet — 1. Weihnachtstag",
+      pl: "Świąteczny bufet śniadaniowy — 1. dzień świąt",
+      en: "Christmas Breakfast Buffet — Christmas Day"
+    },
+    description: {
+      de: "9:30 – 13:00 Uhr. Große Auswahl an frischen Brötchen und Brotsorten, Räucherfisch & Lachs, festliche Salate, Käse- und Wurstspezialitäten, warme Gerichte & weihnachtliche Suppen, Eierspeisen, Antipasti und vieles mehr. Kaffee, Tee und Säfte inklusive. 32,00 € pro Person — Kinder bis 3 Jahre gratis, Kinder von 4 bis 12 Jahre 50 % (16,00 €), ab 13 Jahre voller Preis. Reservierung erwünscht: 02823 4191522.",
+      pl: "9:30 – 13:00. Duży wybór świeżych bułek i pieczywa, ryby wędzone i łosoś, świąteczne sałatki, sery i wędliny, dania na ciepło i świąteczne zupy, dania z jajek, antipasti i wiele więcej. Kawa, herbata i soki w cenie. 32,00 € od osoby — dzieci do 3 lat gratis, dzieci od 4 do 12 lat 50 % (16,00 €), od 13 lat pełna cena. Prosimy o rezerwację: 02823 4191522.",
+      en: "9:30 – 13:00. A large selection of fresh rolls and breads, smoked fish & salmon, festive salads, cheese and cold cuts, warm dishes & Christmas soups, egg dishes, antipasti and much more. Coffee, tea and juices included. €32.00 per person — children up to 3 free, children 4 to 12 half price (€16.00), from 13 full price. Reservation requested: 02823 4191522."
+    }
+  },
+  {
+    id: "ev-2026-12-26-weihnachtsbuffet",
+    date: "2026-12-26",
+    kind: "special",
+    priceEur: 32.0,
+    imgUrl: "/wydarzenia/2026-12-26.jpg",
+    facebookUrl: FB_URL,
+    category: CAT_FESTIVE,
+    title: {
+      de: "Weihnachts-Frühstücks-Buffet — 2. Weihnachtstag",
+      pl: "Świąteczny bufet śniadaniowy — 2. dzień świąt",
+      en: "Christmas Breakfast Buffet — Boxing Day"
+    },
+    description: {
+      de: "9:30 – 13:00 Uhr. Große Auswahl an frischen Brötchen und Brotsorten, Räucherfisch & Lachs, festliche Salate, Käse- und Wurstspezialitäten, warme Gerichte & weihnachtliche Suppen, Eierspeisen, Antipasti und vieles mehr. Kaffee, Tee und Säfte inklusive. 32,00 € pro Person — Kinder bis 3 Jahre gratis, Kinder von 4 bis 12 Jahre 50 % (16,00 €), ab 13 Jahre voller Preis. Reservierung erwünscht: 02823 4191522.",
+      pl: "9:30 – 13:00. Duży wybór świeżych bułek i pieczywa, ryby wędzone i łosoś, świąteczne sałatki, sery i wędliny, dania na ciepło i świąteczne zupy, dania z jajek, antipasti i wiele więcej. Kawa, herbata i soki w cenie. 32,00 € od osoby — dzieci do 3 lat gratis, dzieci od 4 do 12 lat 50 % (16,00 €), od 13 lat pełna cena. Prosimy o rezerwację: 02823 4191522.",
+      en: "9:30 – 13:00. A large selection of fresh rolls and breads, smoked fish & salmon, festive salads, cheese and cold cuts, warm dishes & Christmas soups, egg dishes, antipasti and much more. Coffee, tea and juices included. €32.00 per person — children up to 3 free, children 4 to 12 half price (€16.00), from 13 full price. Reservation requested: 02823 4191522."
     }
   }
 ];
