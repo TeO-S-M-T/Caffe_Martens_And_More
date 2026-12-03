@@ -129,8 +129,8 @@ export const TRANSLATIONS: Record<Language, StaticTranslations> = {
     
     lunchTitle: "Mittagessen",
     lunchSubtitle: "Eine nahrhafte Dosis Energie",
-    lunchDesc: "Knusprige Wraps, frisch gebackene vegetarische Quiches und feine Cremesuppen.",
-    lunchBadge: "Ab 12:00 Uhr",
+    lunchDesc: "Unser Wochenend-Menü: Braten, Schnitzel und Rouladen — jeden Sonntag mit hausgemachter Hühnersuppe (Rosół) vorweg.",
+    lunchBadge: "Jeden Sonntag",
     
     cakesTitle: "Kuchen & Torten",
     cakesSubtitle: "Süße Momente zum Genießen",
@@ -215,8 +215,8 @@ export const TRANSLATIONS: Record<Language, StaticTranslations> = {
     
     lunchTitle: "Obiady",
     lunchSubtitle: "Pożywna dawka energii",
-    lunchDesc: "Chrupiące wrapy, świeże maślane tarty warzywne oraz domowe zupy krem.",
-    lunchBadge: "Od 12:00",
+    lunchDesc: "Nasze menu weekendowe: pieczenie, sznycle i rolady — w każdą niedzielę z domowym rosołem na przystawkę.",
+    lunchBadge: "W każdą niedzielę",
     
     cakesTitle: "Ciastka",
     cakesSubtitle: "Słodka chwila zapomnienia",
@@ -301,8 +301,8 @@ export const TRANSLATIONS: Record<Language, StaticTranslations> = {
     
     lunchTitle: "Lunch",
     lunchSubtitle: "A hearty dose of energy",
-    lunchDesc: "Crispy wraps, fresh savory tarts, and comforting vegetable cream soups.",
-    lunchBadge: "From 12:00",
+    lunchDesc: "Our weekend menu: roasts, schnitzels and roulades — every Sunday with homemade chicken soup (Rosół) to start.",
+    lunchBadge: "Every Sunday",
     
     cakesTitle: "Cakes & Sweets",
     cakesSubtitle: "A moment of sweet indulgence",

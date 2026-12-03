@@ -119,225 +119,117 @@ let LOCALIZED_MENU_ITEMS: LocalizedMenuItem[] = [
     }
   },
 
-  // Obiady
+  // Obiady — karta weekendowa z listopada 2026 (ulotka „Unser November Menü").
+  // Zdjecia to prawdziwe talerze wyciete z tej ulotki, nie stock.
+  // Przy zmianie miesiaca podmieniamy ten blok i katalog public/obiady/.
   {
     id: "ob_1",
     category: MenuCategory.OBIADY,
-    priceEur: 12.90,
-    pricePln: 55.50,
-    imageUrl: "https://images.unsplash.com/photo-1571115177098-24ec42095185?q=80&w=600&auto=format&fit=crop",
+    priceEur: 18.90,
+    pricePln: 81.30,
+    imageUrl: "/obiady/2026-11-01.jpg",
     name: {
-      de: "Łazanki mit Weißkohl und Wurst",
-      pl: "Łazanki z białą kapustą i kiełbasą",
-      en: "Łazanki with white cabbage and sausage"
+      de: "Schweinenacken in leckerer Sauce",
+      pl: "Karkówka w pysznym sosie",
+      en: "Pork neck in a rich sauce"
     },
     description: {
-      de: "Hausgemachte Łazanki-Nudeln mit geschmortem Weißkohl und kräftiger Wurst. Am Samstag, 01.08. auf unserer Wochenendkarte.",
-      pl: "Domowe łazanki z duszoną białą kapustą i aromatyczną kiełbasą. W sobotę 01.08 w karcie weekendowej.",
-      en: "Homemade Łazanki noodles with braised white cabbage and hearty sausage. On the weekend card Saturday 01.08."
+      de: "Schweinenacken in leckerer Sauce, dazu wahlweise Klöße oder Kartoffeln und Salat oder Krautsalat. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 01.11.",
+      pl: "Karkówka w pysznym sosie, do wyboru kluski lub ziemniaki oraz sałatka lub surówka z kapusty. W cenie domowy rosół na przystawkę. Niedziela 01.11.",
+      en: "Pork neck in a rich sauce, with your choice of dumplings or potatoes and a salad or coleslaw. Homemade chicken soup (Rosół) included. Sunday 01.11."
     },
     tags: {
-      de: ["Wochenend-Menü", "Sa 01.08."],
-      pl: ["Menu weekendowe", "Sb 01.08"],
-      en: ["Weekend Menu", "Sat 01.08"]
+      de: ["Mit Rosół", "So 01.11."],
+      pl: ["Z rosołem", "Nd 01.11"],
+      en: ["With Rosół", "Sun 01.11"]
     }
   },
   {
     id: "ob_2",
     category: MenuCategory.OBIADY,
-    priceEur: 21.90,
-    pricePln: 94.20,
-    imageUrl: "/obiady/2026-10-11.jpg",
+    priceEur: 17.90,
+    pricePln: 77.00,
+    imageUrl: "/obiady/2026-11-08.jpg",
     name: {
-      de: "Rinderroulade mit Schlesischen Klößen",
-      pl: "Rolada wołowa ze śląskimi kluskami",
-      en: "Beef roulade with Silesian dumplings"
+      de: "Schnitzel mit Rahm- oder Pfefferrahmsoße",
+      pl: "Sznycel w sosie śmietanowym lub pieprzowo-śmietanowym",
+      en: "Schnitzel with cream or pepper-cream sauce"
     },
     description: {
-      de: "Zarte Rinderroulade mit Schlesischen Klößen und Roter Bete. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 02.08.",
-      pl: "Delikatna rolada wołowa ze śląskimi kluskami i burakami. W cenie domowy rosół na przystawkę. Niedziela 02.08.",
-      en: "Tender beef roulade with Silesian dumplings and beetroot. Homemade chicken soup (Rosół) included. Sunday 02.08."
+      de: "Schnitzel mit Rahmsoße oder Pfefferrahmsoße, dazu Pommes oder Kartoffeln und Salat. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 08.11.",
+      pl: "Sznycel w sosie śmietanowym lub pieprzowo-śmietanowym, do tego frytki lub ziemniaki i sałatka. W cenie domowy rosół na przystawkę. Niedziela 08.11.",
+      en: "Schnitzel with cream sauce or pepper-cream sauce, with fries or potatoes and a salad. Homemade chicken soup (Rosół) included. Sunday 08.11."
     },
     tags: {
-      de: ["Mit Rosół", "So 02.08."],
-      pl: ["Z rosołem", "Nd 02.08"],
-      en: ["With Rosół", "Sun 02.08"]
+      de: ["Mit Rosół", "So 08.11."],
+      pl: ["Z rosołem", "Nd 08.11"],
+      en: ["With Rosół", "Sun 08.11"]
     }
   },
   {
     id: "ob_3",
     category: MenuCategory.OBIADY,
-    priceEur: 6.90,
-    pricePln: 29.70,
-    imageUrl: "https://images.unsplash.com/photo-1547592165-e1d17fed6006?q=80&w=600&auto=format&fit=crop",
+    priceEur: 19.00,
+    pricePln: 81.70,
+    imageUrl: "/obiady/2026-11-15.jpg",
     name: {
-      de: "Erbsensuppe",
-      pl: "Zupa grochowa",
-      en: "Pea soup"
+      de: "Gemüseschnitzel überbacken oder Pariser Schnitzel",
+      pl: "Sznycel warzywny zapiekany albo Sznycel paryski",
+      en: "Baked vegetable schnitzel or Pariser Schnitzel"
     },
     description: {
-      de: "Deftige Erbsensuppe mit Würstchen und frischem Gemüse — wärmend, sättigend und hausgemacht. Samstag, 08.08.",
-      pl: "Sycąca zupa grochowa z kiełbaskami i świeżymi warzywami — rozgrzewająca i domowa. Sobota 08.08.",
-      en: "Hearty pea soup with sausage and fresh vegetables — warming, filling and homemade. Saturday 08.08."
+      de: "Zur Wahl: Gemüseschnitzel mit frischem Gemüse und Käse überbacken, dazu Kartoffelbällchen und Salat — oder Pariser Schnitzel mit Zwiebelspeck und Champignons überbacken, dazu Kartoffelbällchen und Salat. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 15.11.",
+      pl: "Do wyboru: sznycel warzywny zapiekany ze świeżymi warzywami i serem, do tego kuleczki ziemniaczane i sałatka — albo sznycel paryski zapiekany z boczkiem, cebulą i pieczarkami, do tego kuleczki ziemniaczane i sałatka. W cenie domowy rosół na przystawkę. Niedziela 15.11.",
+      en: "Your choice: vegetable schnitzel baked with fresh vegetables and cheese, with potato balls and salad — or Pariser Schnitzel baked with onion bacon and mushrooms, with potato balls and salad. Homemade chicken soup (Rosół) included. Sunday 15.11."
     },
     tags: {
-      de: ["Suppe", "Sa 08.08."],
-      pl: ["Zupa", "Sb 08.08"],
-      en: ["Soup", "Sat 08.08"]
+      de: ["Mit Rosół", "So 15.11.", "Vegetarisch möglich"],
+      pl: ["Z rosołem", "Nd 15.11", "Opcja wegetariańska"],
+      en: ["With Rosół", "Sun 15.11", "Vegetarian option"]
     }
   },
   {
     id: "ob_4",
     category: MenuCategory.OBIADY,
-    priceEur: 16.90,
-    pricePln: 72.70,
-    imageUrl: "/karta/schweineschnitzel.jpg",
+    priceEur: 22.90,
+    pricePln: 98.50,
+    imageUrl: "/obiady/2026-11-22.jpg",
     name: {
-      de: "Schweineschnitzel mit Erbsen & Möhren",
-      pl: "Kotlet schabowy z groszkiem i marchewką",
-      en: "Pork schnitzel with peas & carrots"
+      de: "Roulade in Sauce mit Klößen und Rotkohl",
+      pl: "Rolada w sosie z kluskami i czerwoną kapustą",
+      en: "Roulade in sauce with dumplings and red cabbage"
     },
     description: {
-      de: "Goldbraunes Schweineschnitzel mit Erbsen & Möhren, Salzkartoffeln und frischem Salat. Inklusive hausgemachter Hühnersuppe. Sonntag, 09.08.",
-      pl: "Złocisty kotlet schabowy z groszkiem i marchewką, ziemniakami i świeżą sałatką. W cenie domowy rosół. Niedziela 09.08.",
-      en: "Golden pork schnitzel with peas & carrots, boiled potatoes and fresh salad. Chicken soup included. Sunday 09.08."
+      de: "Roulade in Sauce, dazu Klöße, Rotkohl und Rote Bete. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 22.11.",
+      pl: "Rolada w sosie, do tego kluski, czerwona kapusta i buraczki. W cenie domowy rosół na przystawkę. Niedziela 22.11.",
+      en: "Roulade in sauce, with dumplings, red cabbage and beetroot. Homemade chicken soup (Rosół) included. Sunday 22.11."
     },
     tags: {
-      de: ["Mit Rosół", "So 09.08."],
-      pl: ["Z rosołem", "Nd 09.08"],
-      en: ["With Rosół", "Sun 09.08"]
+      de: ["Mit Rosół", "So 22.11."],
+      pl: ["Z rosołem", "Nd 22.11"],
+      en: ["With Rosół", "Sun 22.11"]
     }
   },
   {
     id: "ob_5",
     category: MenuCategory.OBIADY,
-    priceEur: 12.90,
-    pricePln: 55.50,
-    imageUrl: "/karta/spaghetti-bolognese.jpg",
+    priceEur: 21.50,
+    pricePln: 92.50,
+    imageUrl: "/obiady/2026-11-29.jpg",
     name: {
-      de: "Spaghetti Bolognese",
-      pl: "Spaghetti Bolognese",
-      en: "Spaghetti Bolognese"
+      de: "Schweinebraten in Sauce mit Kartoffeln",
+      pl: "Pieczeń wieprzowa w sosie z ziemniakami",
+      en: "Roast pork in sauce with potatoes"
     },
     description: {
-      de: "Unsere Spaghetti Bolognese mit lange geschmorter Hackfleischsauce und frisch geriebenem Käse. Samstag, 15.08.",
-      pl: "Nasze spaghetti bolognese z długo duszonym sosem mięsnym i świeżo startym serem. Sobota 15.08.",
-      en: "Our spaghetti bolognese with slow-simmered meat sauce and freshly grated cheese. Saturday 15.08."
+      de: "Schweinebraten in Sauce, dazu Kartoffeln und Rote Bete. Inklusive hausgemachter Hühnersuppe (Rosół) vorweg. Sonntag, 29.11.",
+      pl: "Pieczeń wieprzowa w sosie, do tego ziemniaki i buraczki. W cenie domowy rosół na przystawkę. Niedziela 29.11.",
+      en: "Roast pork in sauce, with potatoes and beetroot. Homemade chicken soup (Rosół) included. Sunday 29.11."
     },
     tags: {
-      de: ["Wochenend-Menü", "Sa 15.08."],
-      pl: ["Menu weekendowe", "Sb 15.08"],
-      en: ["Weekend Menu", "Sat 15.08"]
-    }
-  },
-  {
-    id: "ob_6",
-    category: MenuCategory.OBIADY,
-    priceEur: 16.90,
-    pricePln: 72.70,
-    imageUrl: "/karta/haehnchenbrust.jpg",
-    name: {
-      de: "Hähnchenbrust mit Kroketten",
-      pl: "Pierś z kurczaka z krokietami",
-      en: "Chicken breast with croquettes"
-    },
-    description: {
-      de: "Gegrillte Hähnchenbrust mit knusprigen Kroketten und frischem Salat. Inklusive hausgemachter Hühnersuppe. Sonntag, 16.08.",
-      pl: "Grillowana pierś z kurczaka z chrupiącymi krokietami i świeżą sałatką. W cenie domowy rosół. Niedziela 16.08.",
-      en: "Grilled chicken breast with crispy croquettes and fresh salad. Chicken soup included. Sunday 16.08."
-    },
-    tags: {
-      de: ["Mit Rosół", "So 16.08."],
-      pl: ["Z rosołem", "Nd 16.08"],
-      en: ["With Rosół", "Sun 16.08"]
-    }
-  },
-  {
-    id: "ob_7",
-    category: MenuCategory.OBIADY,
-    priceEur: 6.90,
-    pricePln: 29.70,
-    imageUrl: "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=600&auto=format&fit=crop",
-    name: {
-      de: "Kartoffelsuppe",
-      pl: "Zupa ziemniaczana",
-      en: "Potato soup"
-    },
-    description: {
-      de: "Cremige Kartoffelsuppe nach Hausrezept, fein abgeschmeckt und mit frischen Kräutern serviert. Samstag, 22.08.",
-      pl: "Kremowa zupa ziemniaczana według domowego przepisu, doprawiona i podana ze świeżymi ziołami. Sobota 22.08.",
-      en: "Creamy potato soup from our house recipe, finely seasoned and served with fresh herbs. Saturday 22.08."
-    },
-    tags: {
-      de: ["Suppe", "Sa 22.08."],
-      pl: ["Zupa", "Sb 22.08"],
-      en: ["Soup", "Sat 22.08"]
-    }
-  },
-  {
-    id: "ob_8",
-    category: MenuCategory.OBIADY,
-    priceEur: 17.90,
-    pricePln: 77.00,
-    imageUrl: "/obiady/2026-10-04.jpg",
-    name: {
-      de: "Schweinenacken mit Schlesischen Klößen",
-      pl: "Karkówka ze śląskimi kluskami",
-      en: "Pork neck with Silesian dumplings"
-    },
-    description: {
-      de: "Saftiger Schweinenacken mit Schlesischen Klößen und Rotkohl. Inklusive hausgemachter Hühnersuppe. Sonntag, 23.08.",
-      pl: "Soczysta karkówka ze śląskimi kluskami i czerwoną kapustą. W cenie domowy rosół. Niedziela 23.08.",
-      en: "Juicy pork neck with Silesian dumplings and red cabbage. Chicken soup included. Sunday 23.08."
-    },
-    tags: {
-      de: ["Mit Rosół", "So 23.08."],
-      pl: ["Z rosołem", "Nd 23.08"],
-      en: ["With Rosół", "Sun 23.08"]
-    }
-  },
-  {
-    id: "ob_9",
-    category: MenuCategory.OBIADY,
-    priceEur: 14.90,
-    pricePln: 64.10,
-    imageUrl: "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=600&auto=format&fit=crop",
-    name: {
-      de: "Rindergulasch mit Reis",
-      pl: "Gulasz wołowy z ryżem",
-      en: "Beef goulash with rice"
-    },
-    description: {
-      de: "Langsam geschmortes Rindergulasch mit Reis — kräftig gewürzt und wunderbar zart. Samstag, 29.08.",
-      pl: "Wolno duszony gulasz wołowy z ryżem — mocno przyprawiony i wyjątkowo delikatny. Sobota 29.08.",
-      en: "Slow-braised beef goulash with rice — richly spiced and beautifully tender. Saturday 29.08."
-    },
-    tags: {
-      de: ["Wochenend-Menü", "Sa 29.08."],
-      pl: ["Menu weekendowe", "Sb 29.08"],
-      en: ["Weekend Menu", "Sat 29.08"]
-    }
-  },
-  {
-    id: "ob_10",
-    category: MenuCategory.OBIADY,
-    priceEur: 18.90,
-    pricePln: 81.30,
-    imageUrl: "https://images.unsplash.com/photo-1626700051175-6518c4793f0f?q=80&w=600&auto=format&fit=crop",
-    name: {
-      de: "Bauernschnitzel mit Bratkartoffeln",
-      pl: "Kotlet po chłopsku z pieczonymi ziemniakami",
-      en: "Farmer's schnitzel with fried potatoes"
-    },
-    description: {
-      de: "Bauernschnitzel mit Speck, Spiegelei und knusprigen Bratkartoffeln. Inklusive hausgemachter Hühnersuppe. Sonntag, 30.08.",
-      pl: "Kotlet po chłopsku z boczkiem, jajkiem sadzonym i chrupiącymi ziemniakami. W cenie domowy rosół. Niedziela 30.08.",
-      en: "Farmer's schnitzel with bacon, fried egg and crispy fried potatoes. Chicken soup included. Sunday 30.08."
-    },
-    tags: {
-      de: ["Mit Rosół", "So 30.08."],
-      pl: ["Z rosołem", "Nd 30.08"],
-      en: ["With Rosół", "Sun 30.08"]
+      de: ["Mit Rosół", "So 29.11."],
+      pl: ["Z rosołem", "Nd 29.11"],
+      en: ["With Rosół", "Sun 29.11"]
     }
   },
 
